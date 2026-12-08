@@ -1,0 +1,267 @@
+.page-container {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.site-navigation {
+  background: #fff;
+  border-bottom: 1px solid #dee2e6;
+  margin-bottom: 32px;
+}
+
+.navigation-content,
+.navigation-links,
+.hero-actions,
+.dashboard-header {
+  display: flex;
+  align-items: center;
+}
+
+.navigation-content,
+.dashboard-header {
+  justify-content: space-between;
+}
+
+.navigation-content {
+  min-height: 64px;
+}
+
+.navigation-links,
+.hero-actions {
+  gap: 12px;
+}
+
+.brand-link,
+.link-button {
+  color: #0d6efd;
+  text-decoration: none;
+}
+
+.brand-link {
+  color: #212529;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.button,
+.link-button {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.button {
+  border-radius: 6px;
+  display: inline-block;
+  padding: 10px 16px;
+  text-decoration: none;
+}
+
+.button-primary {
+  background: #0d6efd;
+  color: #fff;
+}
+
+.button-primary:hover {
+  background: #0b5ed7;
+  color: #fff;
+}
+
+.button-outline {
+  background: transparent;
+  border: 1px solid #0d6efd;
+  color: #0d6efd;
+}
+
+.button-large {
+  font-size: 1.1rem;
+  padding: 14px 20px;
+}
+
+.button-full {
+  width: 100%;
+}
+
+.hero-section {
+  padding: 64px 16px 80px;
+  text-align: center;
+}
+
+.hero-title,
+.hero-description {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 760px;
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  margin-bottom: 20px;
+}
+
+.hero-description {
+  color: #6c757d;
+  font-size: 1.25rem;
+  margin-bottom: 24px;
+}
+
+.badge {
+  border-radius: 5px;
+  display: inline-block;
+  font-size: 0.85rem;
+  padding: 5px 9px;
+}
+
+.badge-primary {
+  background: #0d6efd;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.badge-success {
+  background: #198754;
+  color: #fff;
+}
+
+.feature-grid,
+.statistics-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.feature-grid {
+  grid-template-columns: repeat(3, 1fr);
+  padding-bottom: 48px;
+}
+
+.feature-card,
+.auth-card,
+.statistic-card,
+.activity-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+}
+
+.card-content {
+  padding: 24px;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  margin: 0 0 12px;
+}
+
+.muted-text {
+  color: #6c757d;
+}
+
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0 64px;
+}
+
+.auth-card {
+  max-width: 480px;
+  width: 100%;
+}
+
+.form-title {
+  font-size: 1.5rem;
+  margin: 0 0 8px;
+}
+
+.form-subtitle {
+  margin: 0 0 24px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.form-input {
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+.form-input-spacing {
+  margin-bottom: 16px;
+}
+
+.form-input-large-spacing {
+  margin-bottom: 24px;
+}
+
+.form-footer {
+  margin: 24px 0 0;
+  text-align: center;
+}
+
+.form-footer a {
+  color: #0d6efd;
+}
+
+.statistics-grid {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 32px;
+}
+
+.statistic-value {
+  font-size: 2rem;
+}
+
+.text-success {
+  color: #198754;
+}
+
+.text-danger {
+  color: #dc3545;
+}
+
+.text-primary {
+  color: #0d6efd;
+}
+
+.activity-card {
+  overflow: hidden;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.attendance-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.attendance-table th,
+.attendance-table td {
+  border-bottom: 1px solid #dee2e6;
+  padding: 12px 0;
+  text-align: left;
+}
+
+.sign-out-button {
+  margin-top: 16px;
+  padding-left: 0;
+}
+
+@media (max-width: 700px) {
+  .feature-grid,
+  .statistics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
