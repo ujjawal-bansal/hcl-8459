@@ -1,14 +1,25 @@
 package org.abesproject.hclhrms.model;
 
-// this will be converted into database
+import jakarta.persistence.*;
+import org.hibernate.annotations.Audited;
+
+@Entity
+@Table
 public class Employee {
-    private long empId;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long empId;
+
+    @Column(nullable = false)
     private String empName;
     private String designation;
     private String progStack;
+    @Column(unique = true)
     private String email;
 
-    public Employee(long empId, String empName, String designation, String progStack, String email) {
+    public Employee() {}
+
+    public Employee(Long empId, String empName, String designation, String progStack, String email) {
         this.empId = empId;
         this.empName = empName;
         this.designation = designation;
@@ -16,11 +27,11 @@ public class Employee {
         this.email = email;
     }
 
-    public long getEmpId() {
+    public Long getEmpId() {
         return empId;
     }
 
-    public void setEmpId(long empId) {
+    public void setEmpId(Long empId) {
         this.empId = empId;
     }
 

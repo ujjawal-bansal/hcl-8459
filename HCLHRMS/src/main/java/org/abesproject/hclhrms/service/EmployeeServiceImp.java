@@ -1,51 +1,55 @@
 package org.abesproject.hclhrms.service;
 
-
 import org.abesproject.hclhrms.model.Employee;
-import org.abesproject.hclhrms.repository.EmpRepoImp;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.abesproject.hclhrms.repository.EmployeeRepo;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-// this is the service
 @Service
 public class EmployeeServiceImp {
-    @Autowired
-    private EmpRepoImp empRepo;
-    public String addEmp()
-    {
-        Employee emp1 = new Employee(200, "Ujjawal", "FSD", "JAVA", "ujjawabansal656@gmail.com");
-        return empRepo.addEmp(emp1);
+
+    private final EmployeeRepo empRepo;
+
+    public EmployeeServiceImp(EmployeeRepo empRepo) {
+        this.empRepo = empRepo;
     }
 
-    public List<Employee> getAllEmp(){
-        return empRepo.getEmp();
+    public Employee addEmp(Employee emp) {
+        return empRepo.save(emp);
     }
 
-    public Employee getEmpById()
-    {
-        return empRepo.getEmpById(200);
+    public List<Employee> getAllEmp() {
+        return empRepo.findAll();
     }
 
-    public String addEmpBulk(){
-        List <Employee> emplist=List.of(new Employee(201, "sam", "SDE", "PYTHON", "sam@gmail.com"),
-                new Employee(202, "ram", "SDE", "RUST", "ram@gmail.com"),
-                new Employee(203, "sita", "MANAGER", "GOLANG", "sita@gmail.com")
-        );
-        return empRepo.addEmpBulk(emplist);
+    public Employee getEmpById(long empId) {
+        return empRepo.findById(empId).orElse(null);
     }
 
-    public String deleteEmpById()
-    {
-        return empRepo.deleteEmpById(200);
+    public List<Employee> addEmpBulk(List<Employee> employees) {
+        return empRepo.saveAll(employees);
     }
 
-    public String updateEmpById() {
-        return empRepo.updateEmpById(202, "abcd@gmail.com");
+    public String deleteEmpById(long empId) {
+        if (!empRepo.existsById(empId)) {
+            return "Employee not found with id " + empId;
+        }
 
+        empRepo.deleteById(empId);
+        return "Employee deleted successfully";
     }
 
+    public String updateEmpById(long empId, String updatedEmail) {
+        Employee employee = empRepo.findById(empId).orElse(null);
 
+        if (employee == null) {
+            return "Employee not found with id " + empId;
+        }
 
+        employee.setEmail(updatedEmail);
+        empRepo.save(employee);
+
+        return "Employee updated successfully";
+    }
 }
