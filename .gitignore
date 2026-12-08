@@ -49,3 +49,8 @@ hs_err_pid*
 .env
 .env.*
 *.local
+
+# JavaScript dependencies and generated reports
+node_modules/
+dist/
+coverage/
