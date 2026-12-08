@@ -8,6 +8,9 @@
     "build": "vite build",
     "lint": "eslint .",
     "test": "jest",
+    "test:node": "node --test node-test/*.test.js",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
     "preview": "vite preview"
   },
   "dependencies": {
