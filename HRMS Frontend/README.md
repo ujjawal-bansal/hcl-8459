@@ -1,26 +1,13 @@
-# HRMS Frontend — React Attendance Portal
+# HRMS frontend
 
-React Router practice with home, registration, demo login and protected dashboard screens. Login is local component state, not server-backed authentication. The dashboard lists and searches employees using the `HCLHRMS` API contract.
+A React Router exercise with registration, demo login and an employee dashboard. Login state lives in React. The [dashboard](src/components/Dashboard.jsx) fetches records from [HCLHRMS](../HCLHRMS/README.md) and supports lookup by employee ID.
 
-Run `npm ci`, then `npm run dev`. Set `VITE_API_BASE_URL=http://localhost:8080` to connect to the default HCLHRMS port; the current fallback is port 8081. `npm run build` creates a production build and `npm run lint` runs Oxlint.
+## Run locally
 
-The current application runs from this folder. The earlier `my-react-app/` project is preserved separately for its state/effect and initial API-fetch examples. The reusable `useFetchApi` hook is retained as a practice example; its current implementation produces a React set-state-in-effect lint warning.
+1. Start the HCLHRMS backend on port 8080.
+2. In this folder, set `VITE_API_BASE_URL=http://localhost:8080` in `.env.local` before starting Vite. [The API configuration](src/api.js) falls back to port 8081.
+3. Run `npm ci` and then `npm run dev`. Open the URL Vite prints and use the demo login to reach the dashboard.
 
-## Original Vite template notes
+The dashboard calls `GET /getemp` for the list and `GET /getempbyid?empId=...` for search. The separate attendance backend on port 8081 uses a different API contract.
 
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Run `npm run build` to build the app and `npm run lint` to run Oxlint. The [useFetchApi hook](src/components/useFetchApi.js) is retained as a separate exercise. The [earlier React project](my-react-app/README.md) has its own package manifest and entry point.
