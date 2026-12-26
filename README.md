@@ -1,6 +1,6 @@
 # HCL 8459 — Java & Full-Stack Learning
 
-Java exercises, Spring Boot projects, React examples and testing practice from HCL training. Each project is independent; there is no single root build command.
+Java exercises, Spring Boot projects, React examples and testing practice from HCL training. Choose a project folder before running any build commands.
 
 ## Learning path
 
@@ -13,7 +13,7 @@ Java exercises, Spring Boot projects, React examples and testing practice from H
 | Attendance backend | [HRMS Database](HRMS%20Database/) | Employee-attendance relationship, check-in/check-out and duplicate checks |
 | React frontend | [HRMS Frontend](HRMS%20Frontend/) | Routing, demo login/register, employee dashboard and API calls |
 | Security | [Module 3/JWTDemo](Module%203/JWTDemo/) | Spring Security, BCrypt and JWT authentication |
-| Deployment | [jwtDemo](jwtDemo/) | Full-stack JWT reference, Docker builds, Nginx and MySQL Compose |
+| Deployment | [jwtDemo](jwtDemo/) | Full-stack JWT reference, Docker builds, Nginx and a MySQL-only development Compose file |
 | Microservices | [HRMS using Microservices](HRMS%20using%20Microservices/) | Eureka, API Gateway, attendance/payroll services and integrated frontend |
 | JavaScript testing | [Frontend-Testing](Frontend-Testing/) | Node test runner, assertions, mocking and dependency injection |
 | React testing | [Module 3/jest-demo-react](Module%203/jest-demo-react/) | Jest, React Testing Library, Node tests and coverage |
@@ -32,9 +32,9 @@ The HRMS projects represent different learning stages. Their endpoints, models a
 
 ## Running examples
 
-- **Java/Spring:** inspect the project's `pom.xml` for its Java version, then use its Maven wrapper: `./mvnw test` or `./mvnw spring-boot:run`. On Windows use `mvnw.cmd`.
+- **Java and Spring** — Check the Java version in the project’s `pom.xml`. Where a wrapper is present, use `./mvnw test` or `./mvnw spring-boot:run` from that directory. On Windows use `mvnw.cmd`. The Day8 and Day9 projects in [Module 2](Module%202/) use an installed Maven, for example `mvn test`.
 - **React/Vite:** run `npm ci` and `npm run dev` from the selected frontend folder. Use `npm run build` where that script exists.
-- **Testing:** run `npm test` in `Frontend-Testing` or `Module 3/jest-demo-react`; the Jest project also provides `npm run test:node` and `npm run test:coverage`.
+- **Testing:** run `npm test` in `Frontend-Testing` or, after `npm ci`, in `Module 3/jest-demo-react`. The Jest project also provides `npm run test:node` and `npm run test:coverage`.
 - **Configuration:** MySQL-backed examples require `DB_PASSWORD`; JWT examples require `JWT_SECRET`. Set these in the application process or IDE run configuration. Spring does not automatically load a `.env` file.
 - **Generated files:** dependencies, Maven targets, frontend builds, coverage reports and IDE settings are ignored by Git.
 
