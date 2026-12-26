@@ -1,16 +1,14 @@
-# React + Vite
+# JWT demo frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React and Vite client for the [Spring Boot API](../backend/). This training example is based on [dhanesh-abes/jwtDemo](https://github.com/dhanesh-abes/jwtDemo).
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Set `JWT_SECRET` for the backend beside this frontend. See the [JWT examples](../../../README.md) for the separate projects.
+2. From `../backend/`, run `./mvnw spring-boot:run`. Use one backend at a time on port 8080.
+3. In this frontend directory, run `npm ci` followed by `npm run dev`. Open the URL printed by Vite.
+4. Register a test account, sign in and try creating a post. Run `npm run lint` and `npm run build` to check the frontend.
 
-## React Compiler
+## How requests work
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+[AuthForm.jsx](src/AuthForm.jsx) handles registration and login. [The Axios client](src/api.js) targets `http://localhost:8080/api/v1` and reads the token from local storage for the Bearer header. [App.jsx](src/App.jsx) loads posts and clears the token and username at logout.
