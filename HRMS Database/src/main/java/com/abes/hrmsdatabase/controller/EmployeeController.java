@@ -2,15 +2,17 @@ package com.abes.hrmsdatabase.controller;
 
 import com.abes.hrmsdatabase.model.Employee;
 import com.abes.hrmsdatabase.service.EmployeeService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @CrossOrigin("http://localhost:5173")
 @RequestMapping("/v1/user")
 public class EmployeeController {
-    @Autowired
-    private EmployeeService employeeService;
+    private final EmployeeService employeeService;
+
+    public EmployeeController(EmployeeService employeeService) {
+        this.employeeService = employeeService;
+    }
 
     @GetMapping("/")
     public String msg(){
@@ -24,8 +26,7 @@ public class EmployeeController {
 
     @GetMapping("findbyid/{empid}")
     public Employee getEmpById(@PathVariable long empid){
-        System.out.println("Employee id:"+empid);
-    return employeeService.getEmpById(empid);
+        return employeeService.getEmpById(empid);
     }
 
     @DeleteMapping("deletebyid/{empid}")

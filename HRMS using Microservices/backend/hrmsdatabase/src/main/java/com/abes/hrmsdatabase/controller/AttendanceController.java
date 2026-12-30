@@ -3,11 +3,9 @@ package com.abes.hrmsdatabase.controller;
 import com.abes.hrmsdatabase.model.Attendance;
 import com.abes.hrmsdatabase.model.MonthlyAttendanceResponse;
 import com.abes.hrmsdatabase.service.AttendanceService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -15,16 +13,15 @@ import java.util.List;
 @CrossOrigin("http://localhost:5173")
 @RequestMapping("/v1/user")
 public class AttendanceController {
-    @Autowired
-    private AttendanceService attendanceService;
+    private final AttendanceService attendanceService;
+
+    public AttendanceController(AttendanceService attendanceService) {
+        this.attendanceService = attendanceService;
+    }
 
     @PostMapping({"/api/attendance/markattendance", "/attendance/mark"})
     public ResponseEntity<String> markAttendance(@RequestBody Attendance attendance) {
-        String result = attendanceService.markAttendance(attendance);
-        if (result.equals("Attendance marked successfully")) return ResponseEntity.ok(result);
-        if (result.equals("Attendance already marked")) return ResponseEntity.status(HttpStatus.CONFLICT).body(result);
-        if (result.equals("Employee doesn't exist")) return ResponseEntity.status(HttpStatus.NOT_FOUND).body(result);
-        return ResponseEntity.badRequest().body(result);
+        return response(attendanceService.markAttendance(attendance));
     }
 
     @GetMapping("/api/attendance/employee/{empId}/monthly")
@@ -39,9 +36,16 @@ public class AttendanceController {
 
     @PutMapping({"/attendance/markOut", "/api/attendance/markOut"})
     public ResponseEntity<String> markOutAttendance(@RequestParam Long empId) {
-        String result = attendanceService.markOutTime(empId);
-        if (result.equals("Out time marked successfully")) return ResponseEntity.ok(result);
-        if (result.equals("Attendance not found for today")) return ResponseEntity.status(HttpStatus.NOT_FOUND).body(result);
-        return ResponseEntity.badRequest().body(result);
+        return response(attendanceService.markOutTime(empId));
+    }
+
+    private ResponseEntity<String> response(AttendanceService.Result result) {
+        return switch (result) {
+            case MARKED -> ResponseEntity.ok("Attendance marked successfully");
+            case ALREADY_MARKED -> ResponseEntity.status(HttpStatus.CONFLICT).body("Attendance already marked");
+            case EMPLOYEE_MISSING -> ResponseEntity.status(HttpStatus.NOT_FOUND).body("Employee doesn't exist");
+            case CHECKED_OUT -> ResponseEntity.ok("Out time marked successfully");
+            case NO_ATTENDANCE -> ResponseEntity.status(HttpStatus.NOT_FOUND).body("Attendance not found for today");
+        };
     }
 }

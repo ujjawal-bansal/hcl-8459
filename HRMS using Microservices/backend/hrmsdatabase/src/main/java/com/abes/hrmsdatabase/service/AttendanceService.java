@@ -5,7 +5,6 @@ import com.abes.hrmsdatabase.model.Employee;
 import com.abes.hrmsdatabase.model.MonthlyAttendanceResponse;
 import com.abes.hrmsdatabase.repository.AttendanceRepository;
 import com.abes.hrmsdatabase.repository.EmployeeRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
@@ -18,33 +17,50 @@ import java.util.Optional;
 
 @Service
 public class AttendanceService {
-    @Autowired
-    private AttendanceRepository attendanceRepository;
-    @Autowired
-    private EmployeeRepository employeeRepository;
+    private final AttendanceRepository attendanceRepository;
+    private final EmployeeRepository employeeRepository;
 
-    public String markAttendance(Attendance attendance) {
-        if (attendance.getEmployee() == null || attendance.getEmployee().getId() == null) return "Employee doesn't exist";
+    public AttendanceService(AttendanceRepository attendanceRepository, EmployeeRepository employeeRepository) {
+        this.attendanceRepository = attendanceRepository;
+        this.employeeRepository = employeeRepository;
+    }
+
+    public enum Result {
+        MARKED, ALREADY_MARKED, EMPLOYEE_MISSING, CHECKED_OUT, NO_ATTENDANCE
+    }
+
+    public Result markAttendance(Attendance attendance) {
+        if (attendance.getEmployee() == null || attendance.getEmployee().getId() == null) {
+            return Result.EMPLOYEE_MISSING;
+        }
         Long employeeId = attendance.getEmployee().getId();
-        if (!employeeRepository.existsById(employeeId)) return "Employee doesn't exist";
+        if (!employeeRepository.existsById(employeeId)) {
+            return Result.EMPLOYEE_MISSING;
+        }
         LocalDate today = LocalDate.now();
-        if (attendanceRepository.existsByEmployee_IdAndAttendance(employeeId, today)) return "Attendance already marked";
+        if (attendanceRepository.existsByEmployee_IdAndAttendance(employeeId, today)) {
+            return Result.ALREADY_MARKED;
+        }
         attendance.setAttendancedate(today);
         attendance.setInTime(LocalDateTime.now());
         attendance.setOutTime(null);
         attendanceRepository.save(attendance);
-        return "Attendance marked successfully";
+        return Result.MARKED;
     }
 
-    public List<Attendance> getAllAttendance() { return attendanceRepository.findAll(); }
+    public List<Attendance> getAllAttendance() {
+        return attendanceRepository.findAll();
+    }
 
-    public String markOutTime(Long empId) {
-        Optional<Attendance> attendanceOpt = attendanceRepository.findByEmployee_IdAndAttendance(empId, LocalDate.now());
-        if (attendanceOpt.isEmpty()) return "Attendance not found for today";
-        Attendance attendance = attendanceOpt.get();
+    public Result markOutTime(Long empId) {
+        Optional<Attendance> record = attendanceRepository.findByEmployee_IdAndAttendance(empId, LocalDate.now());
+        if (record.isEmpty()) {
+            return Result.NO_ATTENDANCE;
+        }
+        Attendance attendance = record.get();
         attendance.setOutTime(LocalDateTime.now());
         attendanceRepository.save(attendance);
-        return "Out time marked successfully";
+        return Result.CHECKED_OUT;
     }
 
     public MonthlyAttendanceResponse getMonthlyAttendance(long employeeId, int month, int year) {

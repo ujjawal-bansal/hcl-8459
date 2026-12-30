@@ -2,14 +2,15 @@ package com.abes.hrmsdatabase.service;
 
 import com.abes.hrmsdatabase.model.Employee;
 import com.abes.hrmsdatabase.repository.EmployeeRepo;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
 public class EmployeeService {
-    @Autowired
-    private EmployeeRepo employeeRepo;
+    private final EmployeeRepo employeeRepo;
 
+    public EmployeeService(EmployeeRepo employeeRepo) {
+        this.employeeRepo = employeeRepo;
+    }
 
     public String createEmployee() {
         Employee emp1 = new Employee(2001, "ram", "JAVA", "Developer");
