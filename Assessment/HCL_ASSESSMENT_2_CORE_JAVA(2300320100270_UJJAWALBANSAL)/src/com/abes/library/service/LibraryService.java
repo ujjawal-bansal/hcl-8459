@@ -8,12 +8,39 @@ import java.nio.file.*;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
+import java.util.function.Consumer;
 
 public class LibraryService {
     private final LibraryRepository repository;
+    private final Consumer<String> notification;
 
     public LibraryService(LibraryRepository repository) {
+        this(repository, System.out::println);
+    }
+
+    public LibraryService(LibraryRepository repository, Consumer<String> notification) {
         this.repository = repository;
+        this.notification = notification;
+    }
+
+    public void addItem(LibraryItem item) {
+        repository.addItem(item);
+    }
+
+    public void addMember(Member member) {
+        repository.addMember(member);
+    }
+
+    public Collection<LibraryItem> getItems() {
+        return repository.getItems();
+    }
+
+    public Collection<Member> getMembers() {
+        return repository.getMembers();
+    }
+
+    public List<LibraryItem> search(String searchText) {
+        return repository.search(searchText);
     }
 
     public LibraryRepository getRepository() {
@@ -59,7 +86,7 @@ public class LibraryService {
         Member next = repository.notifyNext(itemId);
 
         if (next != null) {
-            System.out.println("Waitlist notification: " + next.getName()
+            notification.accept("Waitlist notification: " + next.getName()
                     + " (" + next.getMemberId() + ") can borrow " + item.getTitle());
         }
 

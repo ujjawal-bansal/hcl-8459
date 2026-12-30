@@ -11,3 +11,5 @@
 | `Day7` | Records, sealed classes, Optional, switch expressions and a Spring Boot starter |
 
 Open one day's source directory at a time in your IDE; multiple exercises use the same class name. The Spring Boot example has its own Maven wrapper and `pom.xml`.
+
+Use JDK 25 to launch the Day 1 `Pack2.Faculty` example directly. Its entry point is `main()` without arguments.

@@ -50,6 +50,6 @@ Sample item IDs:
 ## Project Structure
 - `model` contains classes like `Book`, `Magazine`, `DVD`, and `Member`.
 - `repository` stores all items and members in memory.
-- `service` contains the main library rules.
+- `service` handles catalogue and member operations, borrowing rules, waitlist notifications and report export.
 - `exception` contains custom exception classes.
-- `Main.java` contains the menu and user input code.
+- `Main.java` reads menu input, calls the service and displays results.

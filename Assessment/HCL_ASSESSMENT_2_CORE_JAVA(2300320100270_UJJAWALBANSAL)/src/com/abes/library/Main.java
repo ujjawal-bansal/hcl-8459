@@ -9,8 +9,7 @@ import java.util.*;
 
 public class Main {
     private static final Scanner scanner = new Scanner(System.in);
-    private static final LibraryRepository repository = new LibraryRepository();
-    private static final LibraryService service = new LibraryService(repository);
+    private static final LibraryService service = new LibraryService(new LibraryRepository(), System.out::println);
 
     public static void main(String[] args) {
         addSampleData();
@@ -93,7 +92,7 @@ public class Main {
         String isbn = readText("ISBN");
 
         Book book = new Book(title, year, author, isbn);
-        repository.addItem(book);
+        service.addItem(book);
 
         System.out.println("Added: " + book);
     }
@@ -104,7 +103,7 @@ public class Main {
         int issue = readInt("Issue number");
 
         Magazine magazine = new Magazine(title, year, issue);
-        repository.addItem(magazine);
+        service.addItem(magazine);
 
         System.out.println("Added: " + magazine);
     }
@@ -115,7 +114,7 @@ public class Main {
         int duration = readInt("Duration in minutes");
 
         DVD dvd = new DVD(title, year, duration);
-        repository.addItem(dvd);
+        service.addItem(dvd);
 
         System.out.println("Added: " + dvd);
     }
@@ -126,18 +125,19 @@ public class Main {
         String email = readText("Email");
 
         Member member = new Member(id, name, email);
-        repository.addMember(member);
+        service.addMember(member);
 
         System.out.println("Member registered");
     }
 
     private static void showItems() {
-        if (repository.getItems().isEmpty()) {
+        Collection<LibraryItem> items = service.getItems();
+        if (items.isEmpty()) {
             System.out.println("No items found");
             return;
         }
 
-        for (LibraryItem item : repository.getItems()) {
+        for (LibraryItem item : items) {
             System.out.println(item);
         }
     }
@@ -164,7 +164,7 @@ public class Main {
 
     private static void search() {
         String searchText = readText("Search title, author, or item ID");
-        List<LibraryItem> found = repository.search(searchText);
+        List<LibraryItem> found = service.search(searchText);
 
         if (found.isEmpty()) {
             System.out.println("No matching items");
@@ -177,12 +177,13 @@ public class Main {
     }
 
     private static void showMembers() {
-        if (repository.getMembers().isEmpty()) {
+        Collection<Member> members = service.getMembers();
+        if (members.isEmpty()) {
             System.out.println("No members found");
             return;
         }
 
-        for (Member member : repository.getMembers()) {
+        for (Member member : members) {
             System.out.println(member);
         }
     }
@@ -231,11 +232,11 @@ public class Main {
     }
 
     private static void addSampleData() {
-        repository.addItem(new Book("The Alchemist", 1988, "Paulo Coelho", "9780061122415"));
-        repository.addItem(new Magazine("Science Monthly", 2022, 8));
-        repository.addItem(new DVD("Java Basics", 2021, 90));
+        service.addItem(new Book("The Alchemist", 1988, "Paulo Coelho", "9780061122415"));
+        service.addItem(new Magazine("Science Monthly", 2022, 8));
+        service.addItem(new DVD("Java Basics", 2021, 90));
 
-        repository.addMember(new Member("M101", "Aman Sharma", "aman@example.com"));
-        repository.addMember(new Member("M102", "Priya Singh", "priya@example.com"));
+        service.addMember(new Member("M101", "Aman Sharma", "aman@example.com"));
+        service.addMember(new Member("M102", "Priya Singh", "priya@example.com"));
     }
 }
